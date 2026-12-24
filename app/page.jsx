@@ -99,14 +99,14 @@ export default function Page() {
   return (
     <main>
       <header className="topbar">
-        <div className="brand"><img className="brand-logo" src="/logo.svg" alt="HS Studio - small business website design" /></div>
+        <div className="brand"><img className="brand-logo" width="74" height="42" src="/logo.svg" alt="HS Studio - small business website design" /></div>
         <nav className="nav"><a href="#prices">Prices</a><a href="#finder">Project Finder</a><a href="#proof">Live Work</a><a href="#faq">FAQ</a></nav>
         <a className="btn btn-small" href={wa('Hello Hafeez, I need a website for my business.')} target="_blank" rel="noreferrer">WhatsApp Me</a>
       </header>
 
       <section className="hero">
         <div className="hero-glow" aria-hidden="true" />
-        <p className="badge">Website design for small businesses · Built by one person, not an agency</p>
+        <p className="badge">HS Studio · Website design for small businesses · Built by one person, not an agency</p>
         <h1>A small business website that turns <em>searches</em> into <em>calls</em> — from $150.</h1>
         <p className="lead">I&apos;m Hafeez. I design and build fast, custom websites for plumbers, gyms, restaurants, clinics and local services. Landing pages in 3–5 days, full business websites in 7–10. Fixed price in writing, and a free homepage preview before you pay anything.</p>
         <div className="hero-cta">
@@ -218,7 +218,7 @@ export default function Page() {
           <p>Get a free homepage concept designed around your business. No upfront payment. No obligation.</p>
           <ul className="trust-list"><li>Designed around your business, not a template</li><li>Fixed quote only if you want to continue</li><li>Your details go straight to me on WhatsApp</li></ul>
           <div className="person-card">
-            <span className="person-avatar"><img src="/logo.svg" alt="HS Studio" /></span>
+            <span className="person-avatar"><img src="/logo.svg" width="56" height="32" alt="HS Studio" /></span>
             <div><strong>Hafeez Shoukat</strong><p>You talk directly to me - the person who designs and builds your website. No sales team, no middleman.</p></div>
           </div>
         </div>
