@@ -15,6 +15,7 @@ export const metadata = {
   },
   twitter: { card: 'summary_large_image', title: 'Small Business Web Design from $150 | HS Studio', description: 'Landing pages from $150 and a free homepage preview.', images: ['/shots/arnold-desktop.jpg'] },
   icons: { icon: '/logo.svg' },
+  other: { 'last-modified': '2026-12-25' },
 };
 
 export default function RootLayout({ children }) {

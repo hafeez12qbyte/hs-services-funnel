@@ -174,6 +174,7 @@ export default function Home() {
         <section className="pain">
           <div className="section">
             <h2>Sound familiar?</h2>
+            <p className="intro">If customers can’t find you on Google, they call someone else. A simple website with your services, area and call button fixes that.</p>
             <div className="pain-grid">
               <p>Customers search Google for what you do — and find your competitors first.</p>
               <p>Your only online presence is a Facebook page you don’t fully control.</p>
@@ -286,6 +287,7 @@ export default function Home() {
         
         <section className="section">
           <h2>Is this for you?</h2>
+          <p className="intro">HS Studio fits small businesses that want more calls, bookings or orders from a clear, honest website.</p>
           <div className="fit">
             <div>
               <h3>This is for you if…</h3>
