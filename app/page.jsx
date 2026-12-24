@@ -108,8 +108,15 @@ export default function Home() {
     return !first;
   };
 
+  const saveLead = () => {
+    fetch('/api/lead', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...form, service: selected ? selected.name : '' }),
+    }).catch(() => {});
+  };
   const toWhatsApp = () => {
     if (!validate()) return;
+    saveLead();
     const win = window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(buildMessage())}`, '_blank', 'noopener');
     setStatus(win ? 'Finish in WhatsApp by pressing Send. If it didn’t open, copy your message or choose email.' : 'WhatsApp didn’t open. Copy your message or choose email below.');
   };
