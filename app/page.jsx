@@ -369,12 +369,20 @@ export default function Home() {
         <p><strong>HS Studio</strong> · Hafeez Shoukat · Working online with US and Pakistan businesses</p>
         <p><a href={`https://wa.me/${CONFIG.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp</a> · <a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a> · <a href="/privacy">Privacy</a> · © {new Date().getFullYear()}</p>
       </footer>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'HS Studio',
-        founder: { '@type': 'Person', name: 'Hafeez Shoukat' }, email: CONFIG.email,
-        url: 'https://hs-services-funnel.pages.dev/',
-        makesOffer: Object.values(SERVICES).map((s) => ({ '@type': 'Offer', name: s.name, priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'USD', description: s.priceLine } })),
-      }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
+        {
+          '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'HS Studio',
+          description: 'Websites for small businesses by Hafeez Shoukat. Landing pages from $150, business websites $350, online stores $600. Free homepage preview before you pay.',
+          founder: { '@type': 'Person', name: 'Hafeez Shoukat', jobTitle: 'Website designer and developer' },
+          email: CONFIG.email, url: 'https://hs-services-funnel.pages.dev/',
+          areaServed: ['United States', 'Pakistan'], priceRange: '$150-$800',
+          makesOffer: Object.values(SERVICES).map((s) => ({ '@type': 'Offer', name: s.name, priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'USD', description: s.priceLine } })),
+        },
+        {
+          '@context': 'https://schema.org', '@type': 'FAQPage',
+          mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        },
+      ]) }} />
     </>
   );
 }
