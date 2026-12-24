@@ -52,7 +52,7 @@ export default function Home() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState([]);
   const [result, setResult] = useState(null);
-  const [form, setForm] = useState({ name: '', business: '', email: '', goal: '', link: '' });
+  const [form, setForm] = useState({ name: '', business: '', email: '', phone: '', goal: '', link: '' });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('');
   const [copied, setCopied] = useState(false);
