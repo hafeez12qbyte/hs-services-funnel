@@ -164,19 +164,25 @@ export default function Home() {
             </div>
             <p className="reassure">No payment or commitment for the preview.</p>
           </div>
-          <figure className="hero-figure">
-            <div className="view-switch" role="group" aria-label="Project view">
-              <button aria-pressed={view === 'desktop'} className={view === 'desktop' ? 'on' : ''} onClick={() => setView('desktop')}>Desktop</button>
-              <button aria-pressed={view === 'mobile'} className={view === 'mobile' ? 'on' : ''} onClick={() => setView('mobile')}>Mobile</button>
-            </div>
-            <div className={`frame ${view}`}>
-              <div className="frame-bar"><i /><i /><i /><span>Arnold Brothers — demo build</span></div>
-              <img key={view} src={view === 'desktop' ? '/shots/arnold-desktop.jpg' : '/shots/arnold-mobile.jpg'} width={view === 'desktop' ? 1200 : 320} height={view === 'desktop' ? 800 : 568} alt={`Arnold Brothers HVAC demo website, ${view} view`} />
-            </div>
-            <figcaption><span className="dot" aria-hidden="true" /> The call button stays within reach on a phone. <a href="https://hafeez12qbyte.github.io/arnold-brothers/" target="_blank" rel="noreferrer">Open this demo</a></figcaption>
+          <figure className="hero-photo">
+            <img src="/hafeez.jpg" width="720" height="720" alt="Hafeez Shoukat, website designer and founder of HS Studio" />
+            <figcaption><span className="dot" aria-hidden="true" /> Hafeez Shoukat — you work directly with me, no agency in between.</figcaption>
           </figure>
         </section>
 
+        
+        <section className="pain">
+          <div className="section">
+            <h2>Sound familiar?</h2>
+            <div className="pain-grid">
+              <p>Customers search Google for what you do — and find your competitors first.</p>
+              <p>Your only online presence is a Facebook page you don’t fully control.</p>
+              <p>People ask for your website and you have nothing to send them.</p>
+              <p>Your current site looks old on a phone, so visitors leave without calling.</p>
+            </div>
+            <p className="gallery-cta">A simple, fast website fixes that. <a className="text-link" href="#preview">See yours free first</a></p>
+          </div>
+        </section>
         <section className="section" id="proof">
           <h2>See what your customers would see.</h2>
           <p className="intro">Open a project and try the first thing a customer would do.</p>
@@ -277,6 +283,29 @@ export default function Home() {
           </ol>
         </section>
 
+        
+        <section className="section">
+          <h2>Is this for you?</h2>
+          <div className="fit">
+            <div>
+              <h3>This is for you if…</h3>
+              <ul>
+                <li>You run a small business and want more calls, bookings or orders</li>
+                <li>You want to see the design before you pay anything</li>
+                <li>You want clear pricing in writing, with no surprises</li>
+                <li>You want to own your website and files outright</li>
+              </ul>
+            </div>
+            <div>
+              <h3>This is not for you if…</h3>
+              <ul>
+                <li>You want guaranteed rankings or sales — nobody honest can promise that</li>
+                <li>You need a huge custom platform built overnight</li>
+                <li>You want fake reviews or copied content on your site</li>
+              </ul>
+            </div>
+          </div>
+        </section>
         <section className="preview" id="preview">
           <div className="preview-copy">
             <h2>{inquiryMode ? 'Tell me what you need' : 'See your homepage before you pay.'}</h2>
