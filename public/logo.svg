@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 108" role="img" aria-label="HS.">
-  <g fill="#0A2540">
+  <g fill="#F5F7F2">
     <path d="M10 12H27V47L61 41V12H78V96H61V59L27 65V96H10Z"/>
     <path d="M121 12H158L146 29H121Q108 29 108 39Q108 46 120 49L136 53Q160 59 160 76Q160 96 135 96H92L104 79H133Q143 79 143 74Q143 69 132 66L115 62Q91 56 91 39Q91 12 121 12Z"/>
   </g>
-  <circle cx="175" cy="88" r="8" fill="#2563EB"/>
+  <circle cx="175" cy="88" r="8" fill="#00C853"/>
 </svg>
