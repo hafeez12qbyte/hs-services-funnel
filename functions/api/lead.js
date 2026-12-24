@@ -21,7 +21,7 @@ export async function onRequestPost({ request, env }) {
   try {
     await fetch(`https://formsubmit.co/ajax/${alertTo}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', Origin: 'https://hs-services-funnel.pages.dev', Referer: 'https://hs-services-funnel.pages.dev/' },
       body: JSON.stringify({
         _subject: `New HS Studio lead: ${business}`,
         Name: name, Business: business, Phone: phone, Email: email,
