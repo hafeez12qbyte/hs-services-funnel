@@ -118,9 +118,14 @@ export default function Home() {
     if (!validate()) return;
     setStatus('Sending…');
     try {
+      const payload = { ...form, service: selected ? selected.name : '' };
+      fetch('https://formsubmit.co/ajax/' + CONFIG.email, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _subject: 'New HS Studio lead: ' + form.business, Name: form.name, Business: form.business, Phone: form.phone, Email: form.email, Service: payload.service, Goal: form.goal, Link: form.link }),
+      }).catch(() => {});
       const res = await fetch('/api/lead', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, service: selected ? selected.name : '' }),
+        body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error('failed');
       setStatus('Request received. I usually reply within one business day.');
