@@ -17,19 +17,17 @@ export async function onRequestPost({ request, env }) {
     'INSERT INTO leads (name, business, email, phone, link, goal, service) VALUES (?, ?, ?, ?, ?, ?, ?)'
   ).bind(name, business, email, phone, link, goal, service).run();
 
-  if (env.CALLMEBOT_PHONE && env.CALLMEBOT_KEY) {
-    const text = [
-      'New HS Studio lead',
-      `Name: ${name}`,
-      `Business: ${business}`,
-      phone ? `Phone: ${phone}` : null,
-      email ? `Email: ${email}` : null,
-      service ? `Service: ${service}` : null,
-      goal ? `Goal: ${goal}` : null,
-      link ? `Link: ${link}` : null,
-    ].filter(Boolean).join('\n');
-    const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(env.CALLMEBOT_PHONE)}&text=${encodeURIComponent(text)}&apikey=${encodeURIComponent(env.CALLMEBOT_KEY)}`;
-    try { await fetch(url); } catch {}
-  }
+  const alertTo = env.ALERT_EMAIL || 'hafeezshoukat408@gmail.com';
+  try {
+    await fetch(`https://formsubmit.co/ajax/${alertTo}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: `New HS Studio lead: ${business}`,
+        Name: name, Business: business, Phone: phone, Email: email,
+        Service: service, Goal: goal, Link: link,
+      }),
+    });
+  } catch {}
   return Response.json({ ok: true });
 }
