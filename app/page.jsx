@@ -114,11 +114,20 @@ export default function Home() {
       body: JSON.stringify({ ...form, service: selected ? selected.name : '' }),
     }).catch(() => {});
   };
-  const toWhatsApp = () => {
+  const submitLead = async () => {
     if (!validate()) return;
-    saveLead();
-    const win = window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(buildMessage())}`, '_blank', 'noopener');
-    setStatus(win ? 'Finish in WhatsApp by pressing Send. If it didn’t open, copy your message or choose email.' : 'WhatsApp didn’t open. Copy your message or choose email below.');
+    setStatus('Sending…');
+    try {
+      const res = await fetch('/api/lead', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, service: selected ? selected.name : '' }),
+      });
+      if (!res.ok) throw new Error('failed');
+      setStatus('Request received. I usually reply within one business day.');
+      setForm({ name: '', business: '', email: '', phone: '', goal: '', link: '' });
+    } catch {
+      setStatus('Sending failed. Please email me directly instead.');
+    }
   };
   const toEmail = () => {
     if (!validate()) return;
@@ -327,7 +336,7 @@ export default function Home() {
             )}
             <p className="preview-contact">Prefer to write directly? <a href={`https://wa.me/${CONFIG.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp</a> or <a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a></p>
           </div>
-          <form className="form" noValidate onSubmit={(e) => { e.preventDefault(); toWhatsApp(); }}>
+          <form className="form" noValidate onSubmit={(e) => { e.preventDefault(); submitLead(); }}>
             <label>Your name
               <input id="f-name" autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'e-name' : undefined} />
               {errors.name && <span className="error" id="e-name">{errors.name}</span>}
@@ -348,8 +357,8 @@ export default function Home() {
                 <input id="f-link" inputMode="url" placeholder="example.com" value={form.link} onChange={(e) => setForm({ ...form, link: e.target.value })} />
               </label>
             )}
-            <button className="btn btn-solid btn-wide" type="submit">Continue to WhatsApp</button>
-            <p className="helper">WhatsApp will open with a draft. Press Send there to share your request.</p>
+            <button className="btn btn-solid btn-wide" type="submit">Send my free preview request</button>
+            <p className="helper">Free preview, no payment or commitment. I usually reply within one business day.</p>
             <p className="fallbacks">
               <button type="button" className="text-link" onClick={toEmail}>Prefer email? Open an email draft</button>
               <button type="button" className="text-link" onClick={copyMessage}>{copied ? 'Copied ✓' : 'Copy my message'}</button>
