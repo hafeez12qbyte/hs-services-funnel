@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hs-services-funnel.pages.dev/sitemap.xml
