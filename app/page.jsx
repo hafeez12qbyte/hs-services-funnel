@@ -154,7 +154,7 @@ export default function Home() {
       <main id="main">
         <section className="hero" id="top">
           <div className="hero-copy">
-            <p className="eyebrow">HS Studio&nbsp;&nbsp;/&nbsp;&nbsp;Websites for small businesses</p>
+            <p className="eyebrow">Websites for small businesses, built by one person</p>
             <h1>Turn local searches into calls and bookings.</h1>
             <p className="lede">I’m Hafeez. I build websites that show what you do, where you work and how to reach you. See a free homepage concept before you decide.</p>
             <p className="price-line">Landing pages from <strong>$150</strong> · Built in 3–5 days</p>
@@ -240,7 +240,7 @@ export default function Home() {
               <div className="finder">
                 <h3>Which website fits your business?</h3>
                 <p className="intro">Three quick questions. No email needed.</p>
-                <div className="progress" aria-hidden="true"><span style={{ width: `${((result ? 3 : step) / 3) * 100}%` }} /></div>
+                <div className="progress" aria-hidden="true"><span style={{ transform: `scaleX(${(result ? 3 : step) / 3})` }} /></div>
                 {!result ? (
                   <>
                     <p className="step-label">Step {step + 1} of 3</p>
