@@ -37,11 +37,11 @@ const needs = [
 ];
 
 const proof = [
-  { name: 'InvoiceFlow', kind: 'Live product', what: 'A live SaaS product for invoicing and quotations, designed, built and run by me. Real accounts, real data, real users.', link: 'https://invoiceflow-web-drab.vercel.app/' },
-  { name: '3D Portfolio', kind: 'Live website', what: 'My own portfolio website with interactive 3D. The same standard of design and speed your site gets.', link: 'https://hafeez-shoukat-portfolio.pages.dev/' },
-  { name: 'Arnold Brothers', kind: 'Demo build', what: 'A demo website for a US heating and cooling company: services, areas covered and call buttons built for local search.', link: 'https://hafeez12qbyte.github.io/arnold-brothers/' },
-  { name: 'Revenge Plumbing', kind: 'Demo build', what: 'A demo plumber website with emergency call buttons and service pages written the way customers search.', link: 'https://hafeez12qbyte.github.io/revenge-plumbing/' },
-  { name: '24 REPZ Gym', kind: 'Demo build', what: 'A demo gym website with class information, membership enquiry and a design built to stand out locally.', link: 'https://hafeez12qbyte.github.io/24-repz-gym/' },
+  { name: 'InvoiceFlow', img: '/shots/invoiceflow.jpg', kind: 'Live product', what: 'A live SaaS product for invoicing and quotations, designed, built and run by me. Real accounts, real data, real users.', link: 'https://invoiceflow-web-drab.vercel.app/' },
+  { name: '3D Portfolio', img: '/shots/portfolio.jpg', kind: 'Live website', what: 'My own portfolio website with interactive 3D. The same standard of design and speed your site gets.', link: 'https://hafeez-shoukat-portfolio.pages.dev/' },
+  { name: 'Arnold Brothers', img: '/shots/arnold.jpg', kind: 'Demo build', what: 'A demo website for a US heating and cooling company: services, areas covered and call buttons built for local search.', link: 'https://hafeez12qbyte.github.io/arnold-brothers/' },
+  { name: 'Revenge Plumbing', img: '/shots/revenge.jpg', kind: 'Demo build', what: 'A demo plumber website with emergency call buttons and service pages written the way customers search.', link: 'https://hafeez12qbyte.github.io/revenge-plumbing/' },
+  { name: '24 REPZ Gym', img: '/shots/gym.jpg', kind: 'Demo build', what: 'A demo gym website with class information, membership enquiry and a design built to stand out locally.', link: 'https://hafeez12qbyte.github.io/24-repz-gym/' },
 ];
 
 const steps = [
@@ -114,6 +114,7 @@ export default function Page() {
           <a className="btn btn-ghost btn-big" href="#proof">Explore My Work</a>
         </div>
         <p className="microcopy">Free homepage concept. No upfront payment. No obligation.</p>
+        <div className="hero-mock"><div className="mock-bar"><i /><i /><i /><span>invoiceflow-web-drab.vercel.app</span></div><img src="/shots/invoiceflow.jpg" width="900" height="450" alt="InvoiceFlow, a live invoicing product built by Hafeez Shoukat" /></div>
         <div className="trust-row"><span>Fixed prices from $150</span><i /><span>50% advance, 50% on delivery</span><i /><span>You own your website</span><i /><span>No monthly rent</span></div>
       </section>
 
@@ -196,7 +197,7 @@ export default function Page() {
       <section id="proof" className="band">
         <p className="eyebrow center">Proof, not promises</p><h2>Real work. Open it and check.</h2>
         <p className="sub">No fake testimonials here. Live products and clearly labelled demo builds speak better than invented quotes.</p>
-        <div className="grid3">{proof.map((p) => (<a key={p.name} className="card proof hover" href={p.link} target="_blank" rel="noreferrer"><p className="eyebrow">{p.kind}</p><h3>{p.name}</h3><p>{p.what}</p><span>Open live site</span></a>))}</div>
+        <div className="grid3">{proof.map((p) => (<a key={p.name} className="card proof hover" href={p.link} target="_blank" rel="noreferrer"><img className="proof-img" src={p.img} width="900" height="450" loading="lazy" alt={`${p.name} website screenshot`} /><p className="eyebrow">{p.kind}</p><h3>{p.name}</h3><p>{p.what}</p><span>Open live site</span></a>))}</div>
       </section>
 
       <section className="band">
@@ -225,7 +226,7 @@ export default function Page() {
         <form className="preview-form" onSubmit={(e) => { e.preventDefault(); window.open(wa(formMessage), '_blank', 'noreferrer'); }}>
           <label>Your name<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Jane Smith" /></label>
           <label>Business name<input required value={form.business} onChange={(e) => setForm({ ...form, business: e.target.value })} placeholder="Smith Plumbing" /></label>
-          <label>Email address<input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@business.com" /></label>
+          <label>Email address (optional)<input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@business.com" /></label>
           <label>What do you need? (optional)<textarea rows="3" value={form.needs} onChange={(e) => setForm({ ...form, needs: e.target.value })} placeholder="More calls, online booking, a store..." /></label>
           <button className="btn btn-big btn-block" type="submit">Get My Free Website Preview</button>
           <p className="form-note">This opens WhatsApp with your details filled in. Nothing is sent until you press send there. Then: I reply on WhatsApp, you get the free homepage concept, and a fixed quote only if you want to continue.</p>

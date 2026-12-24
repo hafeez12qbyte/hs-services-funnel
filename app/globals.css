@@ -80,3 +80,11 @@ footer{text-align:center;padding:30px 6vw 96px;color:var(--muted);font-family:Ar
 @media(max-width:640px){.hero{padding-top:60px}.band{padding:52px 5vw}.wa-float{right:14px;bottom:14px;width:52px;height:52px}}
 .best-for{font-family:Arial,sans-serif;font-weight:700;color:var(--green-dark);background:#e6f4ee;border-radius:10px;padding:10px 12px}
 footer a{color:var(--green-dark);font-weight:700}
+.hero-mock{max-width:760px;margin:44px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(16,26,21,.16);text-align:left}
+.mock-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#eef5f1;border-bottom:1px solid var(--line);font-family:Arial,sans-serif;font-size:.8rem;color:var(--muted)}
+.mock-bar i{width:11px;height:11px;border-radius:50%;background:#cbd5d1}
+.mock-bar span{margin-left:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.hero-mock img{width:100%;height:auto;display:block}
+.proof-img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin-bottom:16px}
+.form-note{color:#334155 !important}
+@media(max-width:640px){.wa-float{right:12px;bottom:12px;width:50px;height:50px}footer{padding-bottom:110px}}
