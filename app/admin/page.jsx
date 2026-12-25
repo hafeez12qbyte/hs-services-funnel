@@ -2,7 +2,7 @@
 import { useState } from 'react';
 
 const S = {
-  page: { maxWidth: 1100, margin: '0 auto', padding: '56px 20px 80px', fontFamily: "'DM Sans', Arial, sans-serif", color: '#F5F7F2' },
+  page: { maxWidth: 1100, margin: '0 auto', padding: '56px 20px 80px', textAlign: 'center', fontFamily: "'DM Sans', Arial, sans-serif", color: '#F5F7F2' },
   eyebrow: { color: '#00C853', fontWeight: 700, margin: 0 },
   h1: { fontFamily: 'Manrope, Arial, sans-serif', fontSize: 40, margin: '8px 0 6px', letterSpacing: '-.02em' },
   sub: { color: '#A8B3A4', margin: '0 0 36px', fontSize: 17 },
@@ -35,7 +35,7 @@ export default function Admin() {
       <h1 style={S.h1}>Leads</h1>
       <p style={S.sub}>{leads ? `${leads.length} lead${leads.length === 1 ? '' : 's'} from the website form, newest first.` : 'Enter your admin key to see every form submission.'}</p>
       {!leads ? (
-        <div style={{ ...S.card, maxWidth: 420 }}>
+        <div style={{ ...S.card, maxWidth: 420, margin: '0 auto', textAlign: 'left' }}>
           <label style={{ display: 'block', fontWeight: 700, marginBottom: 8 }}>Admin key</label>
           <input type="password" value={key} onChange={(e) => setKey(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && load()} style={S.input} autoFocus />
@@ -45,7 +45,7 @@ export default function Admin() {
       ) : leads.length === 0 ? (
         <div style={S.card}><p style={{ margin: 0, color: '#A8B3A4' }}>No leads yet. New form submissions will appear here.</p></div>
       ) : (
-        <div style={{ display: 'grid', gap: 16 }}>
+        <div style={{ display: 'grid', gap: 16, textAlign: 'left' }}>
           {leads.map((l) => (
             <article key={l.id} style={S.card}>
               <strong style={{ fontSize: 20 }}>{l.business}</strong>
