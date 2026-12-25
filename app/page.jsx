@@ -55,7 +55,6 @@ export default function Home() {
   const [form, setForm] = useState({ name: '', business: '', email: '', phone: '', goal: '', link: '' });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('');
-  const [copied, setCopied] = useState(false);
   const menuBtn = useRef(null);
   const questionRef = useRef(null);
 
@@ -84,18 +83,6 @@ export default function Home() {
   };
   const restartFinder = () => { setAnswers([]); setStep(0); setResult(null); };
 
-  const buildMessage = () => {
-    const lines = [];
-    if (selected && selected.kind === 'inquiry') lines.push(`Hi Hafeez, I’m ${form.name.trim()} from ${form.business.trim()}. I’d like to ask about ${selected.name} (${selected.price}).`);
-    else {
-      lines.push(`Hi Hafeez, I’m ${form.name.trim()} from ${form.business.trim()}. I’d like a free homepage preview.`);
-      if (selected) lines.push(`I’m considering the ${selected.name} (${selected.price}).`);
-    }
-    if (form.goal.trim()) lines.push(`My goal is to ${form.goal.trim().replace(/\.$/, '')}.`);
-    if (form.link.trim()) lines.push(`My current site is ${form.link.trim()}.`);
-    if (form.email.trim()) lines.push(`My email is ${form.email.trim()}.`);
-    return lines.join('\n');
-  };
 
   const validate = () => {
     const e = {};
@@ -108,12 +95,6 @@ export default function Home() {
     return !first;
   };
 
-  const saveLead = () => {
-    fetch('/api/lead', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...form, service: selected ? selected.name : '' }),
-    }).catch(() => {});
-  };
   const submitLead = async () => {
     if (!validate()) return;
     setStatus('Sending…');
@@ -133,17 +114,6 @@ export default function Home() {
     } catch {
       setStatus('Sending failed. Please email me directly instead.');
     }
-  };
-  const toEmail = () => {
-    if (!validate()) return;
-    const subject = selected && selected.kind === 'inquiry' ? `Question about ${selected.name}` : 'Free homepage preview request';
-    window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildMessage())}`;
-    setStatus('Your email app should open with a draft. Press Send there to share your request.');
-  };
-  const copyMessage = async () => {
-    if (!validate()) return;
-    try { await navigator.clipboard.writeText(buildMessage()); setCopied(true); setStatus('Copied. Paste it into WhatsApp or email whenever you’re ready.'); }
-    catch { setCopied(false); setStatus('Copying didn’t work here. Your message is shown below — select it and copy manually.'); }
   };
 
   const showLinkField = answers[2] === 'existing' || answers[2] === 'social';
@@ -365,15 +335,8 @@ export default function Home() {
             <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', opacity: 0 }} onChange={(e) => setForm({ ...form, company_website: e.target.value })} />
             <button className="btn btn-solid btn-wide" type="submit">Send my free preview request</button>
             <p className="helper">Free preview, no payment or commitment. I usually reply within one business day.</p>
-            <p className="fallbacks">
-              <button type="button" className="text-link" onClick={toEmail}>Prefer email? Open an email draft</button>
-              <button type="button" className="text-link" onClick={copyMessage}>{copied ? 'Copied ✓' : 'Copy my message'}</button>
-            </p>
             <p className="helper">{CONFIG.email} · <a href="/privacy">Privacy</a></p>
             {status && <p className="status-msg" role="status">{status}</p>}
-            {status && form.name.trim() && form.business.trim() && (
-              <textarea className="draft" readOnly rows="5" value={buildMessage()} aria-label="Your message draft" onFocus={(e) => e.target.select()} />
-            )}
           </form>
         </section>
 
