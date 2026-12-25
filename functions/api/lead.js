@@ -1,6 +1,7 @@
 export async function onRequestPost({ request, env }) {
   let body;
   try { body = await request.json(); } catch { return Response.json({ ok: false, error: 'bad json' }, { status: 400 }); }
+  if (body.company_website) return Response.json({ ok: true }); // honeypot: bots fill this, humans never see it
   const name = String(body.name || '').slice(0, 120).trim();
   const business = String(body.business || '').slice(0, 160).trim();
   if (!name || !business) return Response.json({ ok: false, error: 'name and business required' }, { status: 400 });

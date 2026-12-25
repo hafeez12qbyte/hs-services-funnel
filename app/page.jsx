@@ -362,6 +362,7 @@ export default function Home() {
                 <input id="f-link" inputMode="url" placeholder="example.com" value={form.link} onChange={(e) => setForm({ ...form, link: e.target.value })} />
               </label>
             )}
+            <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', opacity: 0 }} onChange={(e) => setForm({ ...form, company_website: e.target.value })} />
             <button className="btn btn-solid btn-wide" type="submit">Send my free preview request</button>
             <p className="helper">Free preview, no payment or commitment. I usually reply within one business day.</p>
             <p className="fallbacks">
